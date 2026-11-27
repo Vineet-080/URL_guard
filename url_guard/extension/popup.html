@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Guard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon48.png" alt="URL Guard" class="logo" />
+          <div>
+            <h1>URL Guard</h1>
+            <p class="subtitle">url safety detector</p>
+          </div>
+        </div>
+        <label class="toggle" title="Toggle real-time scanning">
+          <input type="checkbox" id="scanToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="card status-card" id="statusCard">
+        <div class="status-top">
+          <span class="status-pill" id="statusBadge">Checking...</span>
+          <span class="confidence" id="confidenceText">--</span>
+        </div>
+        <div class="current-url" id="currentUrl">Loading active tab...</div>
+        <ul class="risk-list" id="riskList"></ul>
+      </section>
+
+      <section class="card scanner-card">
+        <label for="manualUrlInput" class="section-label">Manual URL Scanner</label>
+        <form id="manualScanForm" class="scan-form">
+          <input
+            type="text"
+            id="manualUrlInput"
+            placeholder="https://example.com/login"
+            autocomplete="off"
+          />
+          <button type="submit" id="manualScanBtn">Scan</button>
+        </form>
+        <div id="manualResult" class="manual-result hidden"></div>
+      </section>
+
+      <section class="card tips-card">
+        <div class="tips-header">
+          <span class="section-label">Safety &amp; Privacy Tips</span>
+          <select id="tipCategorySelect" aria-label="Filter tip category">
+            <option value="All">All Topics</option>
+            <option value="Phishing">Phishing</option>
+            <option value="2FA & Auth">2FA &amp; Auth</option>
+            <option value="Passwords">Passwords</option>
+            <option value="Privacy">Privacy</option>
+            <option value="HTTPS & Links">HTTPS &amp; Links</option>
+          </select>
+        </div>
+        <div class="tip-title" id="tipTitle"></div>
+        <p class="tip-body" id="tipBody"></p>
+        <div class="tips-footer">
+          <span class="tip-tag" id="tipCategoryTag"></span>
+          <button type="button" id="nextTipBtn" class="secondary-btn">Next Tip</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="tips_data.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
